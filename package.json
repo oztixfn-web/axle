@@ -1,0 +1,30 @@
+{
+  "name": "axle",
+  "productName": "Axle",
+  "version": "0.1.0",
+  "description": "PC and Mac optimization toolkit with reversible tweaks",
+  "main": "main.js",
+  "author": "Your Name",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder"
+  },
+  "dependencies": {
+    "electron-updater": "^6.3.9",
+    "systeminformation": "^5.23.5"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.axle.optimizer",
+    "productName": "Axle",
+    "files": ["main.js", "preload.js", "engine/**", "renderer/**", "package.json"],
+    "win": { "target": "nsis" },
+    "nsis": { "oneClick": false, "perMachine": false, "allowToChangeInstallationDirectory": true, "createDesktopShortcut": true },
+    "mac": { "target": [{ "target": "dmg", "arch": ["arm64", "x64"] }], "category": "public.app-category.utilities" },
+    "publish": { "provider": "github" }
+  }
+}
