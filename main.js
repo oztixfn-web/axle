@@ -98,7 +98,7 @@ function createWindow() {
   const w = new BrowserWindow({ width: 1180, height: 780, minWidth: 980, minHeight: 640, backgroundColor: '#13161b', title: 'Axle',
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false, sandbox: true } });
   if (process.platform !== 'darwin') Menu.setApplicationMenu(null);
-  w.loadFile(path.join(__dirname, 'renderer', 'index.html'));
+   w.loadFile(path.join(__dirname, 'engine', 'renderer', 'index.html'));
 }
 app.whenReady().then(() => {
   register(); createWindow();
